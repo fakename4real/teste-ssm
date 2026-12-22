@@ -42,7 +42,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend,.lab{font-weight:700;font-siz
 #setup>summary{display:none}
 @media(max-width:820px){.app{display:block}.side{padding:14px 16px}.side svg{width:46px;float:left;margin-right:12px}.side h1{font-size:28px;margin:0}.side nav{clear:both;margin:12px 0 6px}
 #setup>summary{display:block;font-weight:700;padding:11px 0;cursor:pointer}}
-main{background-image:var(--paper);background-size:28px 28px;padding:30px clamp(16px,3vw,56px);width:100%}
+main{overflow-x:clip;background-image:var(--paper);background-size:28px 28px;padding:30px clamp(16px,3vw,56px);width:100%}
 @media(min-width:821px){.side{position:sticky;top:0;height:100vh;overflow-y:auto}#quiz{display:flex;flex-direction:column;min-height:calc(100vh - 60px)}.ops{flex:1;grid-auto-rows:1fr}.op{font-size:clamp(17px,1.35vw,24px)}}
 </style>
 <div class="app"><aside class="side">
@@ -88,15 +88,13 @@ h2{font-size:32px;line-height:1.1;font-weight:800}
 <div class="act"><button class="btn" id="prev">Înapoi</button><button class="btn y" id="next"></button><button class="btn" id="fin">Termină testul</button></div></div>
 <div id="res" hidden></div>
 <style>
-#om{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--m0);color:#10181f;transition:background .6s}
-#om[data-l="1"],#om[data-l="2"]{background:var(--m1)}#om[data-l="3"],#om[data-l="4"]{background:var(--m3)}#om[data-l="5"]{background:var(--m5)}
-#om[data-l="-1"]{background:#4a6478}#om[data-l="-2"]{background:#3a4f60}#om[data-l="-3"]{background:#293a49}
-#say{position:relative;z-index:1;align-self:center;margin:auto 16px 6px;padding:12px 18px;background:#fff;border-radius:14px;font-weight:700;font-size:18px;line-height:1.3;text-align:center}
-#say::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+#om{position:relative;display:flex;flex-direction:column;overflow-x:visible;overflow-y:clip;pointer-events:none}
+#say{position:relative;z-index:1;align-self:center;margin:auto 16px 10px;padding:12px 18px;background:var(--ink);color:var(--bg);border-radius:14px;font-weight:700;font-size:18px;line-height:1.3;text-align:center}
+#say::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--ink);border-bottom:0}
 #om svg{display:block;width:100%;flex:0 1 auto;aspect-ratio:400/545;min-height:0;overflow:visible}
 #om.mic{flex-direction:row;align-items:center;height:132px;margin-top:16px}#om.mic svg{overflow:hidden;aspect-ratio:auto;flex:0 0 118px;height:132px;order:-1}#om.mic #say{margin:0 14px 0 8px;font-size:16px;text-align:left;align-self:center}
-#om.mic #say::after{left:-10px;top:50%;bottom:auto;margin:-10px 0 0;border:10px solid transparent;border-right-color:#fff;border-left:0}
-@media(min-width:1180px){.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,520px);gap:clamp(20px,2.4vw,44px);align-items:start}#om{position:sticky;top:30px;height:calc(100vh - 60px);grid-column:2;grid-row:1}}
+#om.mic #say::after{left:-10px;top:50%;bottom:auto;margin:-10px 0 0;border:10px solid transparent;border-right-color:var(--ink);border-left:0}
+@media(min-width:1180px){.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,520px);gap:clamp(20px,2.4vw,44px);align-items:start}#om{position:sticky;top:0;height:100vh;margin-block:-30px;grid-column:2;grid-row:1}}
 </style>
 <div id="om" data-l="0" aria-hidden="true"><div id="say"></div>
 <svg viewBox="0 15 400 545" preserveAspectRatio="xMidYMax meet">
@@ -106,7 +104,7 @@ h2{font-size:32px;line-height:1.1;font-weight:800}
 <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#34477a"/><stop offset=".55" stop-color="#22315a"/><stop offset="1" stop-color="#141e3b"/></linearGradient>
 <linearGradient id="gT" x1="0" x2="1"><stop offset="0" stop-color="#a03cc0"/><stop offset="1" stop-color="#64197f"/></linearGradient>
 <radialGradient id="gI" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5fa36a"/><stop offset="1" stop-color="#1f5a3a"/></radialGradient>
-<radialGradient id="gC"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".75"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></radialGradient>
+<radialGradient id="gR" gradientUnits="userSpaceOnUse" cx="200" cy="230" r="290"><stop offset=".3" stop-color="var(--yel)" stop-opacity=".75"/><stop offset="1" stop-color="var(--yel)" stop-opacity="0"/></radialGradient><radialGradient id="gC"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".75"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></radialGradient>
 <pattern id="pn" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M8 0V17" stroke="#8fa3d6" stroke-opacity=".3" stroke-width="1.4"/></pattern>
 <clipPath id="cB"><path id="cBp" d="M52 560C50 470 78 432 146 416L200 440 254 416C322 432 350 470 348 560Z"/></clipPath>
 <clipPath id="cM"><path id="mc"/></clipPath><clipPath id="eL"><ellipse cx="156" cy="222" rx="27" ry="30"/></clipPath><clipPath id="eR"><ellipse cx="244" cy="222" rx="27" ry="30"/></clipPath>
@@ -117,21 +115,21 @@ h2{font-size:32px;line-height:1.1;font-weight:800}
 <g id="aR"><path class="sl" fill="none" stroke="url(#gB)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/><path class="cu" fill="none" stroke="#fff" stroke-width="42"/><g class="hd"><ellipse rx="26" ry="29" fill="url(#gS)"/><path d="M13-20v-21M0-24v-22M-13-20v-19M-22 2l-17-13" stroke="#e39a6a" stroke-width="13" stroke-linecap="round"/></g></g>
 <path d="M52 565C50 470 78 432 146 416L200 440 254 416C322 432 350 470 348 565Z" fill="url(#gB)"/><rect x="40" y="400" width="320" height="165" fill="url(#pn)" clip-path="url(#cB)"/>
 <path d="M150 410 200 565 250 410 200 395Z" fill="#f6f1e6"/><path d="M186 436h28l-6 22 17 107h-50l17-107Z" fill="url(#gT)"/>
-<path d="M146 414 116 446 140 468 128 480 190 565h10L156 408ZM254 414l30 32-24 22 12 12-62 85h-10l44-157Z" fill="#1b2850"/>
+<path d="M146 414 116 446 140 468 128 480 190 565h10L156 408ZM254 414l30 32-24 22 12 12-62 85h-10l44-157Z" fill="#1b2850" stroke="#4a5f9a" stroke-width="2" stroke-linejoin="round"/>
 <path d="M166 360h68v48q-34 32-68 0Z" fill="#d08a5c"/><path d="M150 408l18-14 32 38-24 20ZM250 408l-18-14-32 38 24 20Z" fill="#fff"/>
 <g id="head">
 <ellipse cx="88" cy="238" rx="22" ry="32" fill="url(#gS)"/><ellipse cx="312" cy="238" rx="22" ry="32" fill="#d98c5e"/><path d="M82 226q14 8 6 26M318 226q-14 8-6 26" stroke="#b56a40" stroke-width="5" fill="none" stroke-linecap="round"/>
 <path d="M94 190C94 90 306 90 306 190L302 270C298 350 246 388 200 388S102 350 98 270Z" fill="url(#gS)"/>
-<path d="M92 170h22l-4 62q-10 6-15-4ZM308 170h-22l4 62q10 6 15-4Z" fill="#3a2418"/>
+<path d="M93 130h24l-7 102q-10 6-15-4ZM307 130h-24l7 102q10 6 15-4Z" fill="#3a2418"/>
 <ellipse id="k1" cx="130" cy="282" rx="34" ry="24" fill="url(#gC)"/><ellipse id="k2" cx="270" cy="282" rx="34" ry="24" fill="url(#gC)"/>
 <g id="eyes"><g clip-path="url(#eL)"><rect x="120" y="185" width="72" height="74" fill="#fff"/><g class="pu"><circle cx="158" cy="224" r="16" fill="url(#gI)"/><circle cx="158" cy="224" r="8" fill="#0d1210"/><circle cx="164" cy="217" r="5" fill="#fff"/></g><rect class="lid" x="118" y="110" width="76" height="80" fill="#e8a274"/><ellipse class="wt" cx="156" cy="258" rx="28" ry="14" fill="#8fd3ff"/></g>
 <g clip-path="url(#eR)"><rect x="208" y="185" width="72" height="74" fill="#fff"/><g class="pu"><circle cx="242" cy="224" r="16" fill="url(#gI)"/><circle cx="242" cy="224" r="8" fill="#0d1210"/><circle cx="248" cy="217" r="5" fill="#fff"/></g><rect class="lid" x="206" y="110" width="76" height="80" fill="#e39a6a"/><ellipse class="wt" cx="244" cy="258" rx="28" ry="14" fill="#8fd3ff"/></g></g>
 <path id="joy" d="M130 232q26-36 52 0M218 232q26-36 52 0" fill="none" stroke="#2a1810" stroke-width="10" stroke-linecap="round" opacity="0"/>
 <path id="b1" fill="none" stroke="#3a2418" stroke-width="13" stroke-linecap="round"/><path id="b2" fill="none" stroke="#3a2418" stroke-width="13" stroke-linecap="round"/>
-<path d="M184 262q-8 24 16 24t18-22" fill="#eb9b6b"/><path d="M182 268q-2 18 18 18t19-16" fill="none" stroke="#b9693f" stroke-width="5" stroke-linecap="round"/><ellipse cx="195" cy="262" rx="7" ry="10" fill="#ffd9b8" opacity=".7"/>
+<path d="M182 268q-2 18 18 18t19-16" fill="none" stroke="#b9693f" stroke-width="5" stroke-linecap="round"/><ellipse cx="195" cy="262" rx="7" ry="10" fill="#ffd9b8" opacity=".7"/>
 <path id="mo" fill="#5a1220"/><g clip-path="url(#cM)"><path id="tg" fill="#ef6b72"/><path id="te" fill="#fff"/></g><path id="ml" fill="none" stroke="#7a3322" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="tears" fill="#8fd3ff"></g>
-<g transform="translate(0 -26)"><path d="M84 160C84 40 316 40 316 160Z" fill="url(#gH)"/><path d="M180 72q20-12 40 0l6 88h-52Z" fill="#fff" stroke="#b8c5cf" stroke-width="3"/><path d="M66 164q134-44 268 0 10 18-8 18-126-32-252 0-18 0-8-18Z" fill="url(#gH)" stroke="#9fb0bd" stroke-width="2"/><path d="M200 98l17 29h-34Z" fill="#ffcd00" stroke="#10181f" stroke-width="4" stroke-linejoin="round"/></g>
+<g transform="translate(0 -26)"><path d="M84 160C84 40 316 40 316 160Z" fill="url(#gH)" stroke="#9fb0bd" stroke-width="2"/><path d="M180 72q20-12 40 0l6 88h-52Z" fill="#fff" stroke="#b8c5cf" stroke-width="3"/><path d="M66 164q134-44 268 0 10 18-8 18-126-32-252 0-18 0-8-18Z" fill="url(#gH)" stroke="#9fb0bd" stroke-width="2"/><path d="M200 98l17 29h-34Z" fill="#ffcd00" stroke="#10181f" stroke-width="4" stroke-linejoin="round"/></g>
 </g></g><g id="conf" opacity="0"></g></svg></div>
 </div></section>
 <section id="v-raspunsuri" hidden><h2>Toate răspunsurile</h2>
@@ -500,10 +498,10 @@ const OM={'-3':{c:-1,o:.6,w:.85,b:1,u:.2,l:.3,k:.5,a:0,d:1,t:1,j:0,s:0},'-2':{c:
 0:{c:.35,o:0,w:.62,b:0,u:0,l:.12,k:.1,a:0,d:0,t:0,j:0,s:0},1:{c:.6,o:0,w:.8,b:0,u:.1,l:.1,k:.3,a:0,d:0,t:0,j:0,s:0},2:{c:.8,o:.22,w:.95,b:0,u:.3,l:.08,k:.5,a:0,d:0,t:0,j:0,s:0},3:{c:.95,o:.5,w:1.05,b:0,u:.6,l:0,k:.7,a:.2,d:0,t:0,j:0,s:.15},4:{c:1,o:.8,w:1.15,b:0,u:.9,l:0,k:.85,a:.75,d:0,t:0,j:0,s:.45},5:{c:1,o:1,w:1.25,b:0,u:1,l:0,k:1,a:1,d:0,t:0,j:1,s:1}};
 const ZI={'-3':['Buhuu! Încă una greșită…','Nu mai pot, plâng!','Hai, salvează-mă cu una corectă!'],'-2':['Of, iar greșit…','Mă întristez rău…'],'-1':['Of, nu era asta.','Nu-i nimic, mai încearcă.'],0:['Hai să începem!'],1:['Bravo, corect!','Da, asta era!'],2:['Două la rând!'],3:['Trei la rând, ești pe val!'],4:['Patru la rând! Uau!'],5:['MEGA! Nu te mai oprești!','Ești de nota 10!','Fantastic!']};
 let lv=0,cur={...OM[0]},look=[0,0],blink=0,nextB=2,seen=null;const calm=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-width:1180px)');
-const om=$('om'),qa=s=>[...om.querySelectorAll(s)],PU=qa('.pu'),LI=qa('.lid'),WT=qa('.wt'),CO=['#e5383b','#00538a','#2a9d4b','#a03cc0','#fff'];
-$('rays').innerHTML=Array.from({length:12},(_,i)=>`<path d="M200 230 150-400H250Z" transform="rotate(${i*30} 200 230)" fill="#fff" opacity=".3"/>`).join('');
+const om=$('om'),qa=s=>[...om.querySelectorAll(s)],PU=qa('.pu'),LI=qa('.lid'),WT=qa('.wt'),CO=['#e5383b','#00538a','#2a9d4b','#a03cc0','#ffb000'];
+$('rays').innerHTML=Array.from({length:12},(_,i)=>`<path d="M200 230 150-400H250Z" transform="rotate(${i*30} 200 230)" fill="url(#gR)"/>`).join('');
 const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-$('rain').innerHTML=mk(18,()=>'<path d="M0 0v22" stroke="#8fb6d1" stroke-width="3" stroke-linecap="round" opacity=".6"/>');
+$('rain').innerHTML=mk(18,()=>'<path d="M0 0v22" stroke="#6fa3c4" stroke-width="3" stroke-linecap="round" opacity=".6"/>');
 $('conf').innerHTML=mk(30,i=>`<rect x="-5" y="-8" width="10" height="16" rx="2" fill="${CO[i%5]}"/>`);
 $('tears').innerHTML=mk(14,()=>'<path d="M0-13C9 0 9 9 0 10-9 9-9 0 0-13Z"/>');
 const RA=[...$('rain').children],CF=[...$('conf').children],TE=[...$('tears').children],rnd=i=>{const x=Math.sin(i*91.7)*4375.5;return x-Math.floor(x)};
