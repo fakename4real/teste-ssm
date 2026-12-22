@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8">
 <title>Teste SSM</title>
-<meta name="claude:search" content="Test grilă interactiv la disciplina Sănătate și Securitate în Muncă, cu 342 de întrebări pentru testarea 1 și testarea 2. Alegi testarea, tema și modul (antrenament sau examen), răspunzi și vezi unde ai greșit. Are și o listă cu toate răspunsurile, cu căutare. Aspect de indicator de securitate, albastru și galben. Quiz, trivia, exam practice.">
+<meta name="claude:search" content="Test grilă interactiv la disciplina Sănătate și Securitate în Muncă, cu 342 de întrebări pentru testarea 1 și testarea 2. Alegi testarea, tema și modul (antrenament sau examen), răspunzi și vezi unde ai greșit. Are și o listă cu toate răspunsurile, cu căutare. Un omuleț cu cască se bucură la răspunsurile corecte și plânge la cele greșite. Aspect de indicator de securitate, albastru și galben. Quiz, trivia, exam practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
 <style>
@@ -75,13 +75,60 @@ main{padding:30px clamp(16px,3vw,56px);width:100%}
 .it{padding:18px 0;border-top:1px solid var(--line)}.it h3{font-size:18px;line-height:1.35}.it .a{color:var(--ok);font-weight:600;margin-top:6px}.it .w{color:var(--no);margin-top:4px}.it small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
 .fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:18px 0}.fl input,.fl select{min-height:46px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:16px}
 h2{font-size:32px;line-height:1.1;font-weight:800}
-@media(max-width:560px){.fl{grid-template-columns:minmax(0,1fr)}.map button{width:27px;height:27px}}
+@media(min-width:1180px){#quiz,#res{grid-column:1;grid-row:1}}@media(max-width:560px){.fl{grid-template-columns:minmax(0,1fr)}.map button{width:27px;height:27px}}
 </style>
 <section id="v-test"><p id="load">Se încarcă întrebările…</p>
-<div id="quiz" hidden><div class="top"><span id="cnt"></span><span id="tm"></span></div><div class="map" id="map"></div>
+<div class="stage" id="stage" hidden><div id="quiz" hidden><div class="top"><span id="cnt"></span><span id="tm"></span></div><div class="map" id="map"></div>
 <h2 id="q" tabindex="-1"></h2><div class="ops" id="ops"></div><div class="fb" id="fb" role="status" hidden></div>
 <div class="act"><button class="btn" id="prev">Înapoi</button><button class="btn y" id="next"></button><button class="btn" id="fin">Termină testul</button></div></div>
-<div id="res" hidden></div></section>
+<div id="res" hidden></div>
+<style>
+#om{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#00538a;color:#10181f;transition:background .6s}
+#om[data-l="1"],#om[data-l="2"]{background:#1583b8}#om[data-l="3"],#om[data-l="4"]{background:#f7b500}#om[data-l="5"]{background:#ffcd00}
+#om[data-l="-1"]{background:#4a6478}#om[data-l="-2"]{background:#3a4f60}#om[data-l="-3"]{background:#293a49}
+#say{position:relative;z-index:1;align-self:center;margin:auto 16px 6px;padding:12px 18px;background:#fff;border-radius:14px;font-weight:700;font-size:18px;line-height:1.3;text-align:center}
+#say::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+#om svg{display:block;width:100%;flex:0 1 auto;aspect-ratio:400/545;min-height:0;overflow:visible}
+#om.mic{flex-direction:row;align-items:center;height:132px;margin-top:16px}#om.mic svg{overflow:hidden;aspect-ratio:auto;flex:0 0 118px;height:132px;order:-1}#om.mic #say{margin:0 14px 0 8px;font-size:16px;text-align:left;align-self:center}
+#om.mic #say::after{left:-10px;top:50%;bottom:auto;margin:-10px 0 0;border:10px solid transparent;border-right-color:#fff;border-left:0}
+@media(min-width:1180px){.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,520px);gap:clamp(20px,2.4vw,44px);align-items:start}#om{position:sticky;top:30px;height:calc(100vh - 60px);grid-column:2;grid-row:1}}
+</style>
+<div id="om" data-l="0" aria-hidden="true"><div id="say"></div>
+<svg viewBox="0 15 400 545" preserveAspectRatio="xMidYMax meet">
+<defs>
+<radialGradient id="gS" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffd2ab"/><stop offset=".6" stop-color="#f0a878"/><stop offset="1" stop-color="#c97a4e"/></radialGradient>
+<radialGradient id="gH" cx=".35" cy=".2" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6edf2"/><stop offset="1" stop-color="#a9b8c4"/></radialGradient>
+<linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#34477a"/><stop offset=".55" stop-color="#22315a"/><stop offset="1" stop-color="#141e3b"/></linearGradient>
+<linearGradient id="gT" x1="0" x2="1"><stop offset="0" stop-color="#a03cc0"/><stop offset="1" stop-color="#64197f"/></linearGradient>
+<radialGradient id="gI" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5fa36a"/><stop offset="1" stop-color="#1f5a3a"/></radialGradient>
+<radialGradient id="gC"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".75"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></radialGradient>
+<pattern id="pn" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M8 0V17" stroke="#8fa3d6" stroke-opacity=".3" stroke-width="1.4"/></pattern>
+<clipPath id="cB"><path id="cBp" d="M52 560C50 470 78 432 146 416L200 440 254 416C322 432 350 470 348 560Z"/></clipPath>
+<clipPath id="cM"><path id="mc"/></clipPath><clipPath id="eL"><ellipse cx="156" cy="222" rx="27" ry="30"/></clipPath><clipPath id="eR"><ellipse cx="244" cy="222" rx="27" ry="30"/></clipPath>
+</defs>
+<g id="rays" opacity="0"></g><g id="rain" opacity="0"></g>
+<g id="all">
+<g id="aL"><path class="sl" fill="none" stroke="url(#gB)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/><path class="cu" fill="none" stroke="#fff" stroke-width="42"/><g class="hd"><ellipse rx="26" ry="29" fill="url(#gS)"/><path d="M-13-20v-21M0-24v-22M13-20v-19M22 2l17-13" stroke="#f0a878" stroke-width="13" stroke-linecap="round"/></g></g>
+<g id="aR"><path class="sl" fill="none" stroke="url(#gB)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/><path class="cu" fill="none" stroke="#fff" stroke-width="42"/><g class="hd"><ellipse rx="26" ry="29" fill="url(#gS)"/><path d="M13-20v-21M0-24v-22M-13-20v-19M-22 2l-17-13" stroke="#e39a6a" stroke-width="13" stroke-linecap="round"/></g></g>
+<path d="M52 565C50 470 78 432 146 416L200 440 254 416C322 432 350 470 348 565Z" fill="url(#gB)"/><rect x="40" y="400" width="320" height="165" fill="url(#pn)" clip-path="url(#cB)"/>
+<path d="M150 410 200 565 250 410 200 395Z" fill="#f6f1e6"/><path d="M186 436h28l-6 22 17 107h-50l17-107Z" fill="url(#gT)"/>
+<path d="M146 414 116 446 140 468 128 480 190 565h10L156 408ZM254 414l30 32-24 22 12 12-62 85h-10l44-157Z" fill="#1b2850"/>
+<path d="M166 360h68v48q-34 32-68 0Z" fill="#d08a5c"/><path d="M150 408l18-14 32 38-24 20ZM250 408l-18-14-32 38 24 20Z" fill="#fff"/>
+<g id="head">
+<ellipse cx="88" cy="238" rx="22" ry="32" fill="url(#gS)"/><ellipse cx="312" cy="238" rx="22" ry="32" fill="#d98c5e"/><path d="M82 226q14 8 6 26M318 226q-14 8-6 26" stroke="#b56a40" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M94 190C94 90 306 90 306 190L302 270C298 350 246 388 200 388S102 350 98 270Z" fill="url(#gS)"/>
+<path d="M92 170h22l-4 62q-10 6-15-4ZM308 170h-22l4 62q10 6 15-4Z" fill="#3a2418"/>
+<ellipse id="k1" cx="130" cy="282" rx="34" ry="24" fill="url(#gC)"/><ellipse id="k2" cx="270" cy="282" rx="34" ry="24" fill="url(#gC)"/>
+<g id="eyes"><g clip-path="url(#eL)"><rect x="120" y="185" width="72" height="74" fill="#fff"/><g class="pu"><circle cx="158" cy="224" r="16" fill="url(#gI)"/><circle cx="158" cy="224" r="8" fill="#0d1210"/><circle cx="164" cy="217" r="5" fill="#fff"/></g><rect class="lid" x="118" y="110" width="76" height="80" fill="#e8a274"/><ellipse class="wt" cx="156" cy="258" rx="28" ry="14" fill="#8fd3ff"/></g>
+<g clip-path="url(#eR)"><rect x="208" y="185" width="72" height="74" fill="#fff"/><g class="pu"><circle cx="242" cy="224" r="16" fill="url(#gI)"/><circle cx="242" cy="224" r="8" fill="#0d1210"/><circle cx="248" cy="217" r="5" fill="#fff"/></g><rect class="lid" x="206" y="110" width="76" height="80" fill="#e39a6a"/><ellipse class="wt" cx="244" cy="258" rx="28" ry="14" fill="#8fd3ff"/></g></g>
+<path id="joy" d="M130 232q26-36 52 0M218 232q26-36 52 0" fill="none" stroke="#2a1810" stroke-width="10" stroke-linecap="round" opacity="0"/>
+<path id="b1" fill="none" stroke="#3a2418" stroke-width="13" stroke-linecap="round"/><path id="b2" fill="none" stroke="#3a2418" stroke-width="13" stroke-linecap="round"/>
+<path d="M184 262q-8 24 16 24t18-22" fill="#eb9b6b"/><path d="M182 268q-2 18 18 18t19-16" fill="none" stroke="#b9693f" stroke-width="5" stroke-linecap="round"/><ellipse cx="195" cy="262" rx="7" ry="10" fill="#ffd9b8" opacity=".7"/>
+<path id="mo" fill="#5a1220"/><g clip-path="url(#cM)"><path id="tg" fill="#ef6b72"/><path id="te" fill="#fff"/></g><path id="ml" fill="none" stroke="#7a3322" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="tears" fill="#8fd3ff"></g>
+<g transform="translate(0 -26)"><path d="M84 160C84 40 316 40 316 160Z" fill="url(#gH)"/><path d="M180 72q20-12 40 0l6 88h-52Z" fill="#fff" stroke="#b8c5cf" stroke-width="3"/><path d="M66 164q134-44 268 0 10 18-8 18-126-32-252 0-18 0-8-18Z" fill="url(#gH)" stroke="#9fb0bd" stroke-width="2"/><path d="M200 98l17 29h-34Z" fill="#ffcd00" stroke="#10181f" stroke-width="4" stroke-linejoin="round"/></g>
+</g></g><g id="conf" opacity="0"></g></svg></div>
+</div></section>
 <section id="v-raspunsuri" hidden><h2>Toate răspunsurile</h2>
 <div class="fl"><input id="s" type="search" placeholder="Caută în întrebări și răspunsuri" aria-label="Caută"><select id="sf" aria-label="Filtrează"><option value="0">Ambele testări</option><option value="1">Testarea 1</option><option value="2">Testarea 2</option><option value="g">În afara prezentărilor</option></select></div>
 <p id="sc" style="color:var(--mut)"></p><div id="list"></div></section>
@@ -439,6 +486,40 @@ try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const src=x=>x.s==='G'?'Nu apare în prezentări; răspuns din norme sau cunoștințe generale.':'Prezentarea '+x.s[1]+', slide-ul '+x.s.split('-')[1]+'.';
+// Omulețul: fiecare nivel (-3 plânge … 5 mega fericit) e un set de parametri între care se face trecerea lină.
+// c curba gurii, o deschiderea, w lățimea, b sprâncene triste, u sprâncene ridicate, l pleoape, k obraji, a brațe sus, d cap plecat, t lacrimi, j ochi râzând, s săritură
+const OM={'-3':{c:-1,o:.6,w:.85,b:1,u:.2,l:.3,k:.5,a:0,d:1,t:1,j:0,s:0},'-2':{c:-1,o:0,w:.8,b:.9,u:.1,l:.36,k:.1,a:0,d:.7,t:.3,j:0,s:0},'-1':{c:-.6,o:0,w:.7,b:.6,u:0,l:.25,k:0,a:0,d:.35,t:0,j:0,s:0},
+0:{c:.35,o:0,w:.62,b:0,u:0,l:.12,k:.1,a:0,d:0,t:0,j:0,s:0},1:{c:.6,o:0,w:.8,b:0,u:.1,l:.1,k:.3,a:0,d:0,t:0,j:0,s:0},2:{c:.8,o:.22,w:.95,b:0,u:.3,l:.08,k:.5,a:0,d:0,t:0,j:0,s:0},3:{c:.95,o:.5,w:1.05,b:0,u:.6,l:0,k:.7,a:.2,d:0,t:0,j:0,s:.15},4:{c:1,o:.8,w:1.15,b:0,u:.9,l:0,k:.85,a:.75,d:0,t:0,j:0,s:.45},5:{c:1,o:1,w:1.25,b:0,u:1,l:0,k:1,a:1,d:0,t:0,j:1,s:1}};
+const ZI={'-3':['Buhuu! Încă una greșită…','Nu mai pot, plâng!','Hai, salvează-mă cu una corectă!'],'-2':['Of, iar greșit…','Mă întristez rău…'],'-1':['Of, nu era asta.','Nu-i nimic, mai încearcă.'],0:['Hai să începem!'],1:['Bravo, corect!','Da, asta era!'],2:['Două la rând!'],3:['Trei la rând, ești pe val!'],4:['Patru la rând! Uau!'],5:['MEGA! Nu te mai oprești!','Ești de nota 10!','Fantastic!']};
+let lv=0,cur={...OM[0]},look=[0,0],blink=0,nextB=2,seen=null;const calm=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-width:1180px)');
+const om=$('om'),qa=s=>[...om.querySelectorAll(s)],PU=qa('.pu'),LI=qa('.lid'),WT=qa('.wt'),CO=['#e5383b','#00538a','#2a9d4b','#a03cc0','#fff'];
+$('rays').innerHTML=Array.from({length:12},(_,i)=>`<path d="M200 230 150-400H250Z" transform="rotate(${i*30} 200 230)" fill="#fff" opacity=".3"/>`).join('');
+const mk=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+$('rain').innerHTML=mk(18,()=>'<path d="M0 0v22" stroke="#8fb6d1" stroke-width="3" stroke-linecap="round" opacity=".6"/>');
+$('conf').innerHTML=mk(30,i=>`<rect x="-5" y="-8" width="10" height="16" rx="2" fill="${CO[i%5]}"/>`);
+$('tears').innerHTML=mk(14,()=>'<path d="M0-13C9 0 9 9 0 10-9 9-9 0 0-13Z"/>');
+const RA=[...$('rain').children],CF=[...$('conf').children],TE=[...$('tears').children],rnd=i=>{const x=Math.sin(i*91.7)*4375.5;return x-Math.floor(x)};
+const at=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+function limb(g,s,a,wv){const x=n=>200+s*n,sx=x(118),sy=458,ex=x(150+20*a),ey=560-105*a,hx=x(128+34*a+wv),hy=640-330*a,g2=$(g),dx=hx-ex,dy=hy-ey,L=Math.hypot(dx,dy),q=t=>[ex+dx*t,ey+dy*t];
+const c=q(1-34/L),c2=q(1-20/L);at(g2.querySelector('.sl'),{d:`M${sx} ${sy}L${ex} ${ey}L${q(1-52/L)}`});at(g2.querySelector('.cu'),{d:`M${c}L${c2}`});at(g2.querySelector('.hd'),{transform:`translate(${hx} ${hy}) rotate(${Math.atan2(dy,dx)*57.3+90})`});g2.style.visibility=a>.05?'visible':'hidden'}
+function draw(t){const p=cur,cy=p.c<0?316:306,W=62*p.w,wob=p.t>.6?Math.sin(t*17)*3:0,ys=cy-24*p.c,m=cy+24*p.c+wob,T=m-(p.c<0?66:8)*p.o,Bt=m+(p.c<0?26:50)*p.o,L=200-W,R=200+W,op=p.o>.04;
+const d=op?`M${L} ${ys}Q200 ${T} ${R} ${ys}Q${R-8} ${Bt} 200 ${Bt}Q${L+8} ${Bt} ${L} ${ys}Z`:`M${L} ${ys}Q200 ${m+12*p.c} ${R} ${ys}`;
+at($('ml'),{d});at($('mo'),{d:op?d:''});at($('mc'),{d:op?d:'M0 0'});at($('te'),{d:op&&p.c>0?`M${L} ${ys-6}Q200 ${T-6} ${R} ${ys-6}V${ys+6}Q200 ${T+20+8*p.o} ${L} ${ys+6}Z`:''});at($('tg'),{d:op?`M${200-W*.62} ${Bt+8}Q200 ${Bt-44*p.o-6} ${200+W*.62} ${Bt+8}Z`:''});
+const by=174-13*p.u,bi=by-14*p.b,bo=by+10*p.b;at($('b1'),{d:`M126 ${bo+5}Q${152-6*p.b} ${by-13+6*p.b} 180 ${bi+3}`});at($('b2'),{d:`M274 ${bo+5}Q${248+6*p.b} ${by-13+6*p.b} 220 ${bi+3}`});
+const jo=p.j>.5;$('eyes').style.opacity=jo?0:1;$('joy').style.opacity=jo?1:0;const li=Math.max(p.l,blink);LI.forEach(e=>at(e,{y:112+68*li}));PU.forEach(e=>at(e,{transform:`translate(${look[0]*8} ${look[1]*7+p.d*5})`}));WT.forEach(e=>{e.style.opacity=p.t*.85});
+$('k1').style.opacity=$('k2').style.opacity=p.k;
+const br=Math.sin(t*2)*2,ju=p.s*Math.abs(Math.sin(t*5.2))*44,sob=p.t>.6?Math.abs(Math.sin(t*8))*5:0;at($('all'),{transform:`translate(0 ${br+34-ju*.8+p.d*10+sob})`});at($('head'),{transform:`translate(0 ${p.d*16+br*.6}) rotate(${p.d*5+Math.sin(t*(2+p.s*3.2))*(1.2+p.s*5)} 200 380)`});
+limb('aL',-1,p.a,Math.sin(t*9)*14*p.a);limb('aR',1,p.a,Math.sin(t*9+1)*14*p.a);
+TE.forEach((e,i)=>{const f=(t*(p.t>.6?1:.45)+i/7+(i%2)*.09)%1,on=p.t>.6||(p.t>.2&&i===0);at(e,{transform:`translate(${(i%2?262:138)+(i%2?1:-1)*f*10} ${254+f*130}) scale(${.95+.5*Math.min(1,f*4)})`});e.style.opacity=on?Math.min(1,(1-f)*3):0});
+$('rays').style.opacity=p.j;at($('rays'),{transform:`rotate(${t*14%360} 200 230)`});$('rain').style.opacity=p.t>.6?1:0;RA.forEach((e,i)=>at(e,{transform:`translate(${rnd(i+1)*440-20} ${(t*(260+rnd(i+50)*160)+rnd(i+9)*980)%980-400})`}));
+$('conf').style.opacity=p.j;CF.forEach((e,i)=>at(e,{transform:`translate(${rnd(i+3)*420-10+Math.sin(t*2+i)*16} ${(t*(90+rnd(i+70)*110)+rnd(i+20)*980)%980-400}) rotate(${t*180*(i%2?1:-1)+i*40})`}))}
+let last=0;function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(om.offsetParent){const g=OM[lv],k=1-Math.exp(-dt*7);for(const i in g)cur[i]+=(g[i]-cur[i])*k;nextB-=dt;if(nextB<0)nextB=2+Math.random()*3;blink=nextB<.14?1:0;draw(t)}requestAnimationFrame(loop)}
+function mood(l,txt){lv=Math.max(-3,Math.min(5,l));om.dataset.l=lv;const z=ZI[lv];$('say').textContent=txt||z[Math.random()*z.length|0];if(calm.matches){cur={...OM[lv]};blink=0;draw(1)}}
+function place(){const w=wide.matches;om.classList.toggle('mic',!w);if(w)$('stage').append(om);else if(S&&S.done)$('stage').prepend(om);else $('quiz').querySelector('.act').before(om)}
+function react(){place();if(S.done){const p=S.q.filter(c=>c.a===0).length/S.q.length;return p>=.9?mood(5,'Rezultat excelent!'):p>=.75?mood(4,'Foarte bine!'):p>=.6?mood(2,'Bine, dar se poate mai mult!'):p>=.45?mood(0,'Mai repetă puțin.'):p>=.25?mood(-2,'Of, mai e de învățat…'):mood(-3,'Buhuu! Hai să repetăm greșelile!')}
+const k=S.t0+'|'+(S.md||0)+'|'+S.m;if(k===seen)return;seen=k;S.m==='e'?mood(0,'La examen nu suflu nimic. Succes!'):mood(S.md||0,S.md?'':'Hai să începem!')}
+addEventListener('pointermove',e=>{const b=om.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/400,y=(e.clientY-b.top-b.height*.55)/400;look=[Math.max(-1,Math.min(1,x)),Math.max(-1,Math.min(1,y))]});
+wide.onchange=()=>S&&place();
 const val=n=>$('f').elements[n].value;
 const TT={L1:'1',L2:'1',L3:'1',L4:'2',L5:'2'};
 function topics(){$('k').innerHTML='<option value="">Toate temele</option>'+['1','2'].map(t=>`<optgroup label="Testarea ${t}">${Object.keys(TP).filter(k=>TT[k]===t).map(k=>`<option value="${k}">${k[1]}. ${TP[k]} (${D.filter(x=>x.k===k).length})</option>`).join('')}</optgroup>`).join('')}
@@ -447,7 +528,7 @@ function side(){const n=D.filter(x=>P[x.id]===1).length,b=D.filter(x=>P[x.id]===
 function begin(pool,n,m,keep){const r=x=>P[x.id]===1?1:0;const ids=sh(sh(pool).sort((a,b)=>r(a)-r(b)).slice(0,n));S={m,i:0,t0:Date.now(),done:0,q:ids.map(x=>({id:x.id,o:sh([0,1,2,3]),a:-1}))};show();if(!keep&&location.hash&&location.hash!=='#test')location.hash='test'}
 function fresh(keep){const t=val('t'),k=$('k').value;begin(D.filter(x=>(t==='0'||x.t==t)&&(!k||x.k===k)),+val('n'),val('m'),keep===true)}
 function mark(c){P[c.id]=c.a===0?1:0}
-function show(){$('load').hidden=true;$('quiz').hidden=!!S.done;$('res').hidden=!S.done;side();if(S.done)return result();
+function show(){$('load').hidden=true;$('stage').hidden=false;react();$('quiz').hidden=!!S.done;$('res').hidden=!S.done;side();if(S.done)return result();
 const c=S.q[S.i],x=B[c.id],ans=c.a>=0,rev=ans&&S.m==='a';
 $('cnt').textContent=`Întrebarea ${S.i+1} din ${S.q.length} · Testarea ${x.t}, nr. ${x.n}`;
 $('map').innerHTML=S.q.map((c,i)=>`<button data-i="${i}" aria-label="Întrebarea ${i+1}" class="${c.a<0?'':S.m==='e'?'d':c.a?'r':'g'}${i===S.i?' c':''}">${i+1}</button>`).join('');
@@ -456,7 +537,7 @@ $('ops').innerHTML=c.o.map((o,i)=>`<button class="op ${rev?(o===0?'g':o===c.a?'r
 $('fb').hidden=!rev;if(rev)$('fb').innerHTML=`<b>${c.a?'Greșit. Corect: '+'ABCD'[c.o.indexOf(0)]+'.':'Corect.'}</b> ${esc(src(x))}${x.note?'<br>'+esc(x.note):''}`;
 $('prev').disabled=!S.i;$('next').textContent=S.i<S.q.length-1?'Următoarea':'Vezi rezultatul';$('fin').hidden=S.i===S.q.length-1;tick()}
 function tick(){if(!S||S.done)return;const s=(Date.now()-S.t0)/1000|0,h=s/3600|0;$('tm').textContent=(h?h+':':'')+String((s/60|0)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function pick(o){const c=S.q[S.i];if(S.m==='a'){if(c.a>=0)return;c.a=o;mark(c);save()}else c.a=o;show();(S.m==='a'?$('next'):$('ops').querySelector(`[data-o="${o}"]`)).focus({preventScroll:true})}
+function pick(o){const c=S.q[S.i];if(S.m==='a'){if(c.a>=0)return;c.a=o;S.md=o===0?Math.max(S.md||0,0)+1:Math.min(S.md||0,0)-1;mark(c);save()}else c.a=o;show();(S.m==='a'?$('next'):$('ops').querySelector(`[data-o="${o}"]`)).focus({preventScroll:true})}
 function finish(){if(S.m==='e')S.q.forEach(c=>c.a>=0&&mark(c));save();S.done=Date.now();show();scrollTo(0,0)}
 function go(i){S.i=i;show();$('q').focus({preventScroll:true});if($('quiz').getBoundingClientRect().top<0)$('quiz').scrollIntoView()}
 function result(){const ok=S.q.filter(c=>c.a===0).length,n=S.q.length,bad=S.q.filter(c=>c.a!==0),by={};S.q.forEach(c=>{const k=B[c.id].k;by[k]=by[k]||[0,0];by[k][1]++;if(c.a===0)by[k][0]++});
@@ -479,6 +560,6 @@ addEventListener('keydown',e=>{if(!S||S.done||$('v-test').hidden||e.ctrlKey||e.m
 addEventListener('hashchange',route);setInterval(tick,1000);route();
 if(innerWidth<=820)$('setup').open=false;
 const start=async d=>{try{D=JSON.parse($('date').textContent)}catch(e){$('load').textContent='Întrebările nu s-au putut încărca. Reîncarcă pagina.';return}
-D.forEach(x=>B[x.id]=x);topics();list();if(d&&d.S&&d.S.q.every(c=>B[c.id])){S=d.S;show()}else fresh(true);route()};
+D.forEach(x=>B[x.id]=x);topics();list();if(d&&d.S&&d.S.q.every(c=>B[c.id])){S=d.S;show()}else fresh(true);route();calm.matches?draw(1):requestAnimationFrame(loop)};
 const h=self.claude?.hot;h?.snapshot?.(()=>({S}));h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
