@@ -88,16 +88,22 @@ h2{font-size:32px;line-height:1.1;font-weight:800}
 <div class="act"><button class="btn" id="prev">Înapoi</button><button class="btn y" id="next"></button><button class="btn" id="fin">Termină testul</button></div></div>
 <div id="res" hidden></div>
 <style>
-#om{position:relative;display:flex;flex-direction:column;overflow-x:visible;overflow-y:clip;pointer-events:none}
+#om{position:relative;display:flex;flex-direction:column;gap:12px;overflow-x:visible;overflow-y:clip;pointer-events:none}
 #say{position:relative;z-index:1;align-self:center;margin:auto 16px 10px;padding:12px 18px;background:var(--ink);color:var(--bg);border-radius:14px;font-weight:700;font-size:18px;line-height:1.3;text-align:center}
 #say::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--ink);border-bottom:0}
+#hint{pointer-events:auto;border:2px solid var(--line);border-radius:var(--rd);background:var(--soft);padding:16px 18px;font-size:16px}
+#om #hint{margin-top:30px;flex:none}#om.mic{margin-top:16px}.ops+#hint{margin-top:16px}
+#hint .sl{font-weight:700;font-size:20px;line-height:1.25}#hint .an{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--ok);font-weight:600;line-height:1.4}#hint small{display:block;margin-top:6px;color:var(--mut);font-size:14px;line-height:1.4}
+#hint .bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#hint .btn{flex:1 1 auto;min-height:44px;padding:8px 12px;font-size:15px}
+.op.x{opacity:.3;text-decoration:line-through}
 #om svg{display:block;width:100%;flex:0 1 auto;aspect-ratio:400/545;min-height:0;overflow:visible}
 #om.mic{flex-direction:row;align-items:center;height:132px;margin-top:16px}#om.mic svg{overflow:hidden;aspect-ratio:auto;flex:0 0 118px;height:132px;order:-1}#om.mic #say{margin:0 14px 0 8px;font-size:16px;text-align:left;align-self:center}
 #om.mic #say::after{left:-10px;top:50%;bottom:auto;margin:-10px 0 0;border:10px solid transparent;border-right-color:var(--ink);border-left:0}
 @media(min-width:1180px){.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,25vw,520px);gap:clamp(20px,2.4vw,44px);align-items:start}#om{position:sticky;top:0;height:100vh;margin-block:-30px;grid-column:2;grid-row:1}}
 </style>
-<div id="om" data-l="0" aria-hidden="true"><div id="say"></div>
-<svg viewBox="0 15 400 545" preserveAspectRatio="xMidYMax meet">
+<div id="hint" role="status" hidden></div>
+<div id="om" data-l="0"><div id="say"></div>
+<svg aria-hidden="true" viewBox="0 15 400 545" preserveAspectRatio="xMidYMax meet">
 <defs>
 <radialGradient id="gS" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffd2ab"/><stop offset=".6" stop-color="#f0a878"/><stop offset="1" stop-color="#c97a4e"/></radialGradient>
 <radialGradient id="gH" cx=".35" cy=".2" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e6edf2"/><stop offset="1" stop-color="#a9b8c4"/></radialGradient>
@@ -521,11 +527,15 @@ $('rays').style.opacity=p.j;at($('rays'),{transform:`rotate(${t*14%360} 200 230)
 $('conf').style.opacity=p.j;CF.forEach((e,i)=>at(e,{transform:`translate(${rnd(i+3)*420-10+Math.sin(t*2+i)*16} ${(t*(90+rnd(i+70)*110)+rnd(i+20)*980)%980-400}) rotate(${t*180*(i%2?1:-1)+i*40})`}))}
 let last=0;function loop(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(om.offsetParent){const g=OM[lv],k=1-Math.exp(-dt*7);for(const i in g)cur[i]+=(g[i]-cur[i])*k;nextB-=dt;if(nextB<0)nextB=2+Math.random()*3;blink=nextB<.14?1:0;draw(t)}requestAnimationFrame(loop)}
 function mood(l,txt){lv=Math.max(-3,Math.min(5,l));om.dataset.l=lv;const z=ZI[lv];$('say').textContent=txt||z[Math.random()*z.length|0];if(calm.matches){cur={...OM[lv]};blink=0;draw(1)}}
-function place(){const w=wide.matches;om.classList.toggle('mic',!w);if(w)$('stage').append(om);else if(S&&S.done)$('stage').prepend(om);else $('quiz').querySelector('.act').before(om)}
+function place(){const w=wide.matches;om.classList.toggle('mic',!w);w?om.prepend($('hint')):$('ops').after($('hint'));if(w)$('stage').append(om);else if(S&&S.done)$('stage').prepend(om);else $('quiz').querySelector('.act').before(om)}
 function react(){place();if(S.done){const p=S.q.filter(c=>c.a===0).length/S.q.length;return p>=.9?mood(5,'Rezultat excelent!'):p>=.75?mood(4,'Foarte bine!'):p>=.6?mood(2,'Bine, dar se poate mai mult!'):p>=.45?mood(0,'Mai repetă puțin.'):p>=.25?mood(-2,'Of, mai e de învățat…'):mood(-3,'Buhuu! Hai să repetăm greșelile!')}
 const k=S.t0+'|'+(S.md||0)+'|'+S.m;if(k===seen)return;seen=k;S.m==='e'?mood(0,'La examen nu suflu nimic. Succes!'):mood(S.md||0,S.md?'':'Hai să începem!')}
 addEventListener('pointermove',e=>{const b=om.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/400,y=(e.clientY-b.top-b.height*.55)/400;look=[Math.max(-1,Math.min(1,x)),Math.max(-1,Math.min(1,y))]});
-wide.onchange=()=>S&&place();
+wide.onchange=()=>{if(S){place();hint()}};
+// Ajutorul din antrenament: c.h = 1 după eliminarea a două variante, 2 după afișarea răspunsului.
+function hint(){const el=$('hint');if(!S||S.done||S.m!=='a'||val('m')!=='a')return el.hidden=true;const c=S.q[S.i],x=B[c.id],an=c.a>=0,v=an||c.h===2;el.hidden=an&&!wide.matches;
+el.innerHTML=`<p class="sl">${x.s==='G'?'Nu apare în prezentări':'Prezentarea '+x.s[1]+', slide-ul '+x.s.split('-')[1]}</p>`+(v?`<p class="an">${esc(x.o[0])}</p>${x.note?`<small>${esc(x.note)}</small>`:''}${!an?'<small>Fiindcă ai văzut răspunsul, întrebarea nu se trece la „Știute”.</small>':''}`:`<div class="bs">${c.h?'':'<button class="btn" id="h1">Elimină 2 variante</button>'}<button class="btn" id="h2">Arată răspunsul</button></div>`)}
+$('hint').onclick=e=>{const c=S.q[S.i];if(e.target.id==='h1'){c.h=1;c.x=sh([1,2,3]).slice(0,2);show()}else if(e.target.id==='h2'){c.h=2;show()}};
 const val=n=>$('f').elements[n].value;
 const TT={L1:'1',L2:'1',L3:'1',L4:'2',L5:'2'};
 function topics(){$('k').innerHTML='<option value="">Toate temele</option>'+['1','2'].map(t=>`<optgroup label="Testarea ${t}">${Object.keys(TP).filter(k=>TT[k]===t).map(k=>`<option value="${k}">${k[1]}. ${TP[k]} (${D.filter(x=>x.k===k).length})</option>`).join('')}</optgroup>`).join('')}
@@ -539,23 +549,23 @@ const c=S.q[S.i],x=B[c.id],ans=c.a>=0,rev=ans&&S.m==='a';
 $('cnt').textContent=`Întrebarea ${S.i+1} din ${S.q.length} · Testarea ${x.t}, nr. ${x.n}`;
 $('map').innerHTML=S.q.map((c,i)=>`<button data-i="${i}" aria-label="Întrebarea ${i+1}" class="${c.a<0?'':S.m==='e'?'d':c.a?'r':'g'}${i===S.i?' c':''}">${i+1}</button>`).join('');
 $('q').textContent=x.q;
-$('ops').innerHTML=c.o.map((o,i)=>`<button class="op ${rev?(o===0?'g':o===c.a?'r':''):o===c.a?'s':''}" data-o="${o}" ${rev?'disabled':''} aria-pressed="${o===c.a}"><b>${'ABCD'[i]}</b><span>${esc(x.o[o])}</span></button>`).join('');
-$('fb').hidden=!rev;if(rev)$('fb').innerHTML=`<b>${c.a?'Greșit. Corect: '+'ABCD'[c.o.indexOf(0)]+'.':'Corect.'}</b> ${esc(src(x))}${x.note?'<br>'+esc(x.note):''}`;
+$('ops').innerHTML=c.o.map((o,i)=>`<button class="op ${!rev&&c.x&&c.x.includes(o)?'x ':''}${rev?(o===0?'g':o===c.a?'r':''):o===c.a?'s':''}" data-o="${o}" ${rev||(c.x&&c.x.includes(o))?'disabled':''} aria-pressed="${o===c.a}"><b>${'ABCD'[i]}</b><span>${esc(x.o[o])}</span></button>`).join('');
+hint();$('fb').hidden=!rev;if(rev)$('fb').innerHTML=`<b>${c.a?'Greșit. Corect: '+'ABCD'[c.o.indexOf(0)]+'.':'Corect.'}</b> ${esc(src(x))}${x.note?'<br>'+esc(x.note):''}`;
 $('prev').disabled=!S.i;$('next').textContent=S.i<S.q.length-1?'Următoarea':'Vezi rezultatul';$('fin').hidden=S.i===S.q.length-1;tick()}
 function tick(){if(!S||S.done)return;const s=(Date.now()-S.t0)/1000|0,h=s/3600|0;$('tm').textContent=(h?h+':':'')+String((s/60|0)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function pick(o){const c=S.q[S.i];if(S.m==='a'){if(c.a>=0)return;c.a=o;S.md=o===0?Math.max(S.md||0,0)+1:Math.min(S.md||0,0)-1;mark(c);save()}else c.a=o;show();(S.m==='a'?$('next'):$('ops').querySelector(`[data-o="${o}"]`)).focus({preventScroll:true})}
+function pick(o){const c=S.q[S.i];if(S.m==='a'){if(c.a>=0||(c.x&&c.x.includes(o)))return;c.a=o;S.md=o===0?Math.max(S.md||0,0)+1:Math.min(S.md||0,0)-1;if(c.h!==2||o!==0)mark(c);save()}else c.a=o;show();(S.m==='a'?$('next'):$('ops').querySelector(`[data-o="${o}"]`)).focus({preventScroll:true})}
 function finish(){if(S.m==='e')S.q.forEach(c=>c.a>=0&&mark(c));save();S.done=Date.now();show();scrollTo(0,0)}
 function go(i){S.i=i;show();$('q').focus({preventScroll:true});if($('quiz').getBoundingClientRect().top<0)$('quiz').scrollIntoView()}
-function result(){const ok=S.q.filter(c=>c.a===0).length,n=S.q.length,bad=S.q.filter(c=>c.a!==0),by={};S.q.forEach(c=>{const k=B[c.id].k;by[k]=by[k]||[0,0];by[k][1]++;if(c.a===0)by[k][0]++});
+function result(){hint();const ok=S.q.filter(c=>c.a===0).length,n=S.q.length,bad=S.q.filter(c=>c.a!==0),by={};S.q.forEach(c=>{const k=B[c.id].k;by[k]=by[k]||[0,0];by[k][1]++;if(c.a===0)by[k][0]++});
 const mn=Math.max(1,Math.round((S.done-S.t0)/60000));
-$('res').innerHTML=`<p class="big">${Math.round(ok/n*100)}%</p><p style="margin:8px 0 26px;font-size:19px">${ok} răspunsuri corecte din ${n}, în ${mn} min</p>`+Object.keys(by).sort().map(k=>`<div class="tp"><span>${TP[k]}</span><b>${by[k][0]}/${by[k][1]}</b><div class="bar"><i style="width:${by[k][0]/by[k][1]*100}%"></i></div></div>`).join('')+`<div class="act"><button class="btn y" id="again">Test nou</button>${bad.length?'<button class="btn" id="redo">Repetă întrebările greșite</button>':''}</div>`+(bad.length?`<h2 style="margin:36px 0 14px">De revăzut: ${bad.length}</h2>`+bad.map(c=>item(B[c.id],c.a<0?'Fără răspuns':'Ai ales: '+B[c.id].o[c.a])).join(''):'');
+$('res').innerHTML=`<p class="big">${Math.round(ok/n*100)}%</p><p style="margin:8px 0 26px;font-size:19px">Corecte: ${ok} din ${n}, în ${mn} min${S.q.some(c=>c.h===2&&c.a===0)?`, dintre care ${S.q.filter(c=>c.h===2&&c.a===0).length} cu răspunsul arătat`:''}</p>`+Object.keys(by).sort().map(k=>`<div class="tp"><span>${TP[k]}</span><b>${by[k][0]}/${by[k][1]}</b><div class="bar"><i style="width:${by[k][0]/by[k][1]*100}%"></i></div></div>`).join('')+`<div class="act"><button class="btn y" id="again">Test nou</button>${bad.length?'<button class="btn" id="redo">Repetă întrebările greșite</button>':''}</div>`+(bad.length?`<h2 style="margin:36px 0 14px">De revăzut: ${bad.length}</h2>`+bad.map(c=>item(B[c.id],c.a<0?'Fără răspuns':'Ai ales: '+B[c.id].o[c.a])).join(''):'');
 $('again').onclick=fresh;if(bad.length)$('redo').onclick=()=>begin(bad.map(c=>B[c.id]),n,S.m)}
 const item=(x,w)=>`<div class="it"><h3>${x.t}.${x.n} ${esc(x.q)}</h3><p class="a">${esc(x.o[0])}</p>${w?`<p class="w">${esc(w)}</p>`:''}<small>${esc(src(x))}${x.note?' '+esc(x.note):''}</small></div>`;
 const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function list(){const w=nrm($('s').value.trim()).split(/\s+/),f=$('sf').value,r=D.filter(x=>(f==='0'||(f==='g'?x.s==='G':x.t==f))&&w.every(y=>nrm(x.q+' '+x.o[0]).includes(y)));$('sc').textContent=r.length?`${r.length} întrebări`:'Niciun rezultat. Încearcă un cuvânt mai scurt.';$('list').innerHTML=r.map(x=>item(x)).join('')}
 function route(){const a=location.hash==='#raspunsuri';$('v-test').hidden=a;$('v-raspunsuri').hidden=!a;document.querySelectorAll('nav a').forEach(l=>(l.hash==='#raspunsuri')===a?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'))}
 $('f').onsubmit=e=>{e.preventDefault();fresh();if(innerWidth<=820){$('setup').open=false;$('quiz').scrollIntoView()}};
-$('f').onchange=e=>{const k=$('k').value,t=val('t');if(k&&t!=='0'&&TT[k]!==t){if(e.target.id==='k')$('f').elements.t.value=TT[k];else $('k').value=''}side()};
+$('f').onchange=e=>{const k=$('k').value,t=val('t');if(k&&t!=='0'&&TT[k]!==t){if(e.target.id==='k')$('f').elements.t.value=TT[k];else $('k').value=''}side();if(e.target.name==='m'&&S){if(S.done||S.q.every(c=>c.a<0))fresh();else{hint();if(S.m!==val('m'))$('mh').textContent='Apasă „Începe un test nou” ca să schimbi modul.'}}};
 $('bad').onclick=()=>begin(D.filter(x=>P[x.id]===0),999,val('m'));
 let arm=0;$('rst').onclick=e=>{if(!arm){arm=1;e.target.textContent='Apasă din nou ca să ștergi';setTimeout(()=>{arm=0;e.target.textContent='Șterge progresul'},4000);return}arm=0;P={};save();side();e.target.textContent='Șterge progresul'};
 $('ops').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled)pick(+b.dataset.o)};
